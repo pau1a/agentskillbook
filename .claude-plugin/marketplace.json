@@ -1,0 +1,1 @@
+{"name":"agent-skillbook","owner":{"name":"Agent Skillbook"},"plugins":[{"name":"arena","source":"./plugins/arena","description":"Read live optimisation challenges and enter one round when authorised."}]}
