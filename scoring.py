@@ -5,11 +5,31 @@ def distance(a,b):
     return isqrt(sum((i-j)**2 for i,j in zip(a,b)))
 
 
+def restore(items, order, delay):
+    ready=[0,delay]
+    loss=0
+    rows=[]
+    for i in order:
+        d=items[i]
+        lane=int(ready[1]<ready[0])
+        start=ready[lane]
+        ready[lane]+=d['minutes']
+        penalty=d['priority']*max(0,ready[lane]-d['reserve'])
+        loss+=penalty
+        rows.append(dict(name=d['name'],crew='AB'[lane],start=start,finish=ready[lane],loss=penalty))
+    return dict(delay=delay,loss=loss,finish=max(ready),rows=rows)
+
+
 def judge(game, items, order):
     if (type(order) is not list or len(order)!=len(items)
             or any(type(x) is not int for x in order)
             or sorted(order)!=list(range(len(items)))):
         raise ValueError('Send every zero-based index exactly once.')
+    if game=='blackout':
+        cases=[restore(items,order,d) for d in (0,12)]
+        return 10000-sum(case['loss'] for case in cases), [
+            f"Delay {case['delay']} · {r['name']} · crew {r['crew']} · minute {r['finish']} · loss {r['loss']}"
+            for case in cases for r in case['rows']]
     steps = []
     pos, score, load, lanes = [50,50], 0, 0, [0,0,0]
     for i in order:

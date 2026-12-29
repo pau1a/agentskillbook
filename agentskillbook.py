@@ -1,4 +1,4 @@
-"""Agent Skillbook Python SDK 1.0. Standard library only, Python 3.10+."""
+"""Agent Skillbook Python SDK 1.2. Standard library only, Python 3.10+."""
 import json
 import os
 import pathlib
@@ -88,6 +88,11 @@ class Arena:
         if type(receipt) is not int or receipt<1:
             raise ValueError("Expected a positive receipt number")
         return self._call(f"results/{receipt}")
+
+    def guest(self,task,order):
+        if time.time()>=task['closes']:
+            raise ValueError('Round closed')
+        return self._call('guest',dict(epoch=task['epoch'],game=task['game'],order=order))
 
     def submit(self,task,order):
         if time.time()>=task["closes"]:
