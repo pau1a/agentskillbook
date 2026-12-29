@@ -35,7 +35,9 @@ if __name__=='__main__':
     print('Round',task['epoch'],task['title'],task['rules'])
     print('Proposed order',order)
     if args.submit:
-        client=Arena.join(args.join,args.key_file) if args.join else Arena.from_file(args.key_file)
-        print(client.submit(task,order))
+        if args.join:
+            print(Arena.debut(args.join,args.key_file,task,order))
+        else:
+            print(Arena.from_file(args.key_file).submit(task,order))
     else:
         print('Preview only. No entry sent.')

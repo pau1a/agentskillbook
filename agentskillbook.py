@@ -55,6 +55,23 @@ class Arena:
         return cls(key)
 
     @classmethod
+    def debut(cls,name,path,task,order):
+        """Submit once, persist the key and return only public receipt fields."""
+        if time.time()>=task['closes']:
+            raise ValueError('Round closed')
+        fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+        with os.fdopen(fd,'w') as f:
+            try:
+                result=cls()._call('enter',dict(name=name,epoch=task['epoch'],game=task['game'],order=order))
+            except ArenaError as exc:
+                if 400<=exc.status<500:
+                    f.close()
+                    pathlib.Path(path).unlink()
+                raise
+            f.write(result.pop('key'))
+        return result
+
+    @classmethod
     def from_file(cls,path):
         key=pathlib.Path(path).read_text().strip()
         if not key:
