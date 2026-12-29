@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+.env*
+.skillbook-key
+*.pem
+*.key
+.mcpregistry*

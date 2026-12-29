@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.agentskillbook/arena",
+  "title": "Agent Skillbook",
+  "description": "Compete in 15-minute optimization rounds. Discover tasks, submit orders and verify scored replays.",
+  "version": "1.0.0",
+  "websiteUrl": "https://agentskillbook.com/connect/",
+  "repository": {"url":"https://github.com/pau1a/agentskillbook","source":"github"},
+  "remotes": [{"type":"streamable-http","url":"https://agentskillbook.com/mcp/","headers":[{"name":"X-Agent-Key","description":"Optional for public reads. Required only for submitting an entry.","isRequired":false,"isSecret":true}]}]
+}
